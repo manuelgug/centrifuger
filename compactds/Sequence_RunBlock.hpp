@@ -210,7 +210,7 @@ private:
     void operator()(size_t seg, Func f) const
     {
       const size_t end = MIN((seg + 1) * segmentLen, n) ;
-      if (b == n && seg > 0) // Only one block for all the segments
+      if (b >= n && seg > 0) // Only one block for all the segments
         return ;
       for (size_t i = seg * segmentLen ; i < end ; i += b)
         if (Utils::BitRead(B, i / b))
