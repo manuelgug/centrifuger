@@ -197,7 +197,7 @@ private:
     void Generate(size_t seg, Func f) const
     {
       const size_t end = MIN((seg + 1) * segmentLen, n) ;
-      if (b == n && seg > 0 && Utils::BitRead(B, 0)) // Only one block for all the segments
+      if (b >= n && seg > 0 && Utils::BitRead(B, 0)) // Only one block for all the segments
         return ;
       size_t i, j ;
       for (i = seg * segmentLen ; i < end ; i = j)
@@ -316,10 +316,10 @@ public:
     // Mark whether each element is for a run block, separately for each alphabet
     const CompressedGenerator generator{S, B, _n, _b, segmentLen} ;
     std::vector< std::vector<size_t> > alphabetCnt(segmentCnt + 1, std::vector<size_t>(alphabetSize, 0)) ; // the number before each segment
-    const bool isOneRun = _blockCnt == 1 && Utils::BitRead(B, 0) ;
+    const bool isOneRun = _b == _n && Utils::BitRead(B, 0) ;
     // When there is no run block. we can set alphabetRB as empty 
     //   and let rank9 handle the special case
-    const bool useAlphabetRB = _blockCnt > 1 || isOneRun ;
+    const bool useAlphabetRB = _b != _n || isOneRun ;
     if (useAlphabetRB)
     {
       ParallelUtils::ForEach(segmentCnt, threadCnt, [&](size_t seg)
