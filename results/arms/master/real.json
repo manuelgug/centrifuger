@@ -1,5 +1,5 @@
 {
- "key": "03a67b9e616b",
+ "key": "d02a6648d053",
  "threads": 4,
  "index": {
   "exit": 0,
@@ -15,9 +15,9 @@
  "class": {
   "real default": {
    "exit": 0,
-   "wall": 9.09,
-   "cpu": 33.9,
-   "mb": 129,
+   "wall": 9.36,
+   "cpu": 35.41,
+   "mb": 77,
    "sha": "cbd78077d410ae3356d0b6204607861dac6c0be8bcd866b74be86d24107e7cd9",
    "accuracy": {
     "reads": 500000,

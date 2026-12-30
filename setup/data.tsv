@@ -10,8 +10,8 @@ data/protein.fa	fe4e46474c3bc4d9336a75e5e42b42e0
 data/protein.map	87b5209d8b30cd76819b0f0f9f9503f5
 data/protein.names	5040b89560c4f89109e74cf3e9cea04e
 data/protein.nodes	2be6f1db8c737e96dfab23576a67f04b
-data/real_1.fq	de130c9cf8c99443aab3936ac7c89c7b
-data/real_2.fq	3b16589bf8d4a63cd6e64bcada9b8c19
+data/real_1.fq	92028fb4e405cd17194c36403ad5799c
+data/real_2.fq	9d7a10977810ea2ec2a9462ab52ff82f
 data/strains.fa	556f43aedba4c29d9a204f1f9ca45c3d
 data/strains.map	9f3657ebbf37dac7c19f0feecaf8bedd
 data/strains.names	32802d750e804e2bd0b86e0e5b1c3148

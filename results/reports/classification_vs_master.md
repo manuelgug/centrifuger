@@ -32,6 +32,6 @@ From `classification`, run with the programs of both versions.
 | protein | sim default | same | 5.65 → 2.63 | 70.497 | 37.461 | 27.935 | 0.0 |
 | protein | sim k5 | same | 5.67 → 2.62 | 70.497 | 37.46 | 27.935 | 0.0 |
 | strains | sim default | same | 15.15 → 6.87 | 99.902 | 66.443 | 0.018 | 0.033 |
-| real | real default | same | 9.09 → 4.42 |  |  | 0.121 |  |
+| real | real default | same | 9.36 → 4.33 |  |  | 0.121 |  |
 
 Seconds and memory are from one run each, so they are only a first idea. `scripts/bench.py` measures the speed.

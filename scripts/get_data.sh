@@ -21,7 +21,8 @@ for m in 1 2; do
 [ "$1" != --download-only ] || { echo "downloads complete"; exit 0; }
 for m in 1 2; do
   [ -s data/real_$m.fq ] && continue
-  ( set +o pipefail; cat data/dl/real_$m.[0-4] | gzip -dc 2>/dev/null | head -n 2000000 > data/real_$m.fq.part )
+  ( set +o pipefail; cat data/dl/real_$m.[0-4] | gzip -dc 2>/dev/null | head -n 2000000 |
+      awk 'NR % 4 == 1 { print $1; next } NR % 4 == 3 { print "+"; next } { print }' > data/real_$m.fq.part )   # only the read IDs: the rest of the headers depends on the archive
   [ "$(wc -l < data/real_$m.fq.part)" = 2000000 ] && mv data/real_$m.fq.part data/real_$m.fq || { echo "not enough reads in the downloaded part"; exit 1; }; done
 python3 -I scripts/make_data.py
 python3 scripts/check_data.py
