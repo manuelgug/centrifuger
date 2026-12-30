@@ -83,7 +83,7 @@ public:
   }
 
   // The batch version of RankAndTest(c[k], p[k], isC[k]) for k in [0, m). m is at most SEQUENCE_BATCH_SIZE.
-  // The memory is prefetched, so most of the time for the cache misses is shared by the queries.
+  // The classes that override it prefetch the memory, so most of the time for the cache misses is shared by the queries.
   virtual void RankAndTestBatch(const ALPHABET *c, const size_t *p, int m, size_t *rank, bool *isC) const
   {
     for (int k = 0 ; k < m ; ++k)

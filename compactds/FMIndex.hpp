@@ -202,7 +202,7 @@ struct _backwardSearchTask
   size_t l ;
   size_t sp, ep ;
 
-  int stage ; // 0: start, 1: precomputedRange is prefetched, 2: extension. Set by BackwardSearchBatch
+  int stage ; // 0: start, 1: precomputedRange is prefetched, 2: extension, 3: the last extension failed, -1: finished. Set by BackwardSearchBatch
   WORD initW ;
 } ;
 

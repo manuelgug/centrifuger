@@ -848,6 +848,18 @@ public:
     _chunkCnt = 0 ;
   }
 
+  template <class IntType>
+  static IntType *MallocDcArray(size_t size)
+  {
+    IntType *ret = (IntType *)Utils::MallocHuge(sizeof(IntType) * MAX(size, (size_t)1)) ;
+    if (ret == NULL)
+    {
+      Utils::PrintLog("ERROR: failed to allocate the memory for %lu difference cover points. Please try a larger --dcv.", size) ;
+      exit(EXIT_FAILURE) ;
+    }
+    return ret ;
+  }
+
   static struct _suffixElem *MallocElems(size_t size)
   {
     struct _suffixElem *ret = (struct _suffixElem *)Utils::MallocHuge(sizeof(struct _suffixElem) * MAX(size, (size_t)1)) ;
@@ -876,6 +888,8 @@ public:
     size_t i ;
     Free() ;
     SetText(T, n) ;
+    _dc.Free() ;
+    _dc = DifferenceCover() ; // It could hold a part of a damaged checkpoint
     _dc.Init(dcv) ;
     InitDifferenceCoverTables() ;
     _dcSize = _dc.GetSize(n) ;
@@ -883,8 +897,8 @@ public:
     Utils::PrintLog("Start to sort %lu difference cover points.", _dcSize) ;
     if (_dcSize <= UINT32_MAX)
     {
-      uint32_t *sa = (uint32_t *)malloc(sizeof(*sa) * _dcSize) ;
-      uint32_t *rank = (uint32_t *)Utils::MallocHuge(sizeof(*rank) * _dcSize) ;
+      uint32_t *sa = MallocDcArray<uint32_t>(_dcSize) ;
+      uint32_t *rank = MallocDcArray<uint32_t>(_dcSize) ;
       SortDifferenceCover(sa, rank, batchSize, threadCnt) ;
       GenerateCuts(sa, chunkSize) ;
       free(sa) ;
@@ -892,8 +906,8 @@ public:
     }
     else
     {
-      uint64_t *sa = (uint64_t *)malloc(sizeof(*sa) * _dcSize) ;
-      uint64_t *rank = (uint64_t *)Utils::MallocHuge(sizeof(*rank) * _dcSize) ;
+      uint64_t *sa = MallocDcArray<uint64_t>(_dcSize) ;
+      uint64_t *rank = MallocDcArray<uint64_t>(_dcSize) ;
       SortDifferenceCover(sa, rank, batchSize, threadCnt) ;
       GenerateCuts(sa, chunkSize) ;
       free(sa) ;
@@ -1048,12 +1062,12 @@ public:
     LOAD_VAR(fp, _dcSize) ;
     if (_dcSize <= UINT32_MAX)
     {
-      _dcRank32 = (uint32_t *)malloc(sizeof(*_dcRank32) * _dcSize) ;
+      _dcRank32 = MallocDcArray<uint32_t>(_dcSize) ;
       LOAD_ARR(fp, _dcRank32, _dcSize) ;
     }
     else
     {
-      _dcRank64 = (uint64_t *)malloc(sizeof(*_dcRank64) * _dcSize) ;
+      _dcRank64 = MallocDcArray<uint64_t>(_dcSize) ;
       LOAD_ARR(fp, _dcRank64, _dcSize) ;
     }
     LOAD_VAR(fp, _chunkCnt) ;

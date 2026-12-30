@@ -81,7 +81,9 @@ private:
 
   static std::string GetIndexFileName(const char *outputPrefix, int i)
   {
-    return std::string(outputPrefix) + "." + std::to_string(i) + ".cfr" ;
+    char suffix[32] ;
+    sprintf(suffix, ".%d.cfr", i) ;
+    return std::string(outputPrefix) + suffix ;
   }
 
 public: 

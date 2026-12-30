@@ -41,6 +41,10 @@ write('odd.fq', fastq('lower', a[1000:1100].lower()) + fastq('latin1', a[1000:10
       fastq('empty', ''))
 bc = 'ACGTACGTACGTACGT'
 write('bc.fq', ''.join(fastq('r%d' % i, bc + a[5000 * i:5000 * i + 100], ' CB:Z:' + bc) for i in range(5)))
+# The first barcode has an error, and is one letter from both barcodes of the whitelist. The second of the whitelist is rare.
+common, rare, error = 'ACGTACGTTTGACCAA', 'ACGGACGTTTGACCAA', 'ACGCACGTTTGACCAA'
+write('freq.fq', ''.join(fastq('r%d' % i, a[5000 * i:5000 * i + 100], ' CB:Z:' + b) for i, b in enumerate([error, rare] + [common] * 8)))
+write('wl_freq.txt', common + '\n' + rare + '\n')
 write('longbc.fq', fastq('r', bc * 25))
 write('wl.txt', bc + '\nACGTACGTACGTAAAA\n')
 write('wl_crlf.txt', bc + '\r\nACGTACGTACGTAAAA\r\n')

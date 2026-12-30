@@ -1,4 +1,5 @@
 // Checks that the batch functions of the FM index give the same results as the one by one functions.
+// Compile: g++ -std=c++11 -O3 -msse4.2 -o batch_search_test batch_search_test.cpp -lpthread
 // Usage: batch_search_test index_prefix protein(0/1) [seed]
 #include <stdio.h>
 #include <stdlib.h>

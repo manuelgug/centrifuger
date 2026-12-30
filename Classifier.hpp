@@ -88,6 +88,9 @@ struct _BWTHit
   }
 } ;
 
+// Resolve the positions of the hits after collecting this many
+#define POSITION_BATCH_SIZE 65536
+
 template <class FMseqclass>
 class Classifier
 {
@@ -918,6 +921,7 @@ public:
     std::vector<size_t> positions ;
     std::vector<size_t> positionStart(1, 0) ; // for each hit
     std::vector<size_t> firstHit(cnt) ; // the index of the first hit in positionStart for each read
+    int resolved = 0 ; // the reads before this one have their results
     for (i = 0 ; i < cnt ; ++i)
     {
       SelectHits(r1[i], r2[i], searches[searchIdx[i]], r2[i] ? &searches[searchIdx[i] + 1] : NULL, hits[i]) ;
@@ -928,15 +932,21 @@ public:
         GetHitPositions(hits[i][j], positions) ;
         positionStart.push_back(positions.size()) ;
       }
-    }
-    
-    std::vector<size_t> seqIds(positions.size()) ;
-    _fm.BackwardToSampledSABatch(positions.data(), positions.size(), seqIds.data()) ;
-    for (i = 0 ; i < cnt ; ++i)
-    {
-      results[i]->Clear() ;
-      GetClassificationFromHits(hits[i], seqIds, positionStart.data() + firstHit[i], *results[i]) ;
-      results[i]->queryLength = strlen(r1[i]) + (r2[i] ? strlen(r2[i]) : 0) ;
+
+      // Usually all the reads are resolved together. The limit is for hits with a huge number of positions (e.g. -k 0) 
+      if (i < cnt - 1 && positions.size() < POSITION_BATCH_SIZE)
+        continue ;
+      std::vector<size_t> seqIds(positions.size()) ;
+      _fm.BackwardToSampledSABatch(positions.data(), positions.size(), seqIds.data()) ;
+      for ( ; resolved <= i ; ++resolved)
+      {
+        struct _classifierResult &result = *results[resolved] ;
+        result.Clear() ;
+        GetClassificationFromHits(hits[resolved], seqIds, positionStart.data() + firstHit[resolved], result) ;
+        result.queryLength = strlen(r1[resolved]) + (r2[resolved] ? strlen(r2[resolved]) : 0) ;
+      }
+      positions.clear() ;
+      positionStart.assign(1, 0) ;
     }
   }
 
