@@ -47,3 +47,8 @@ write('wl_crlf.txt', bc + '\r\nACGTACGTACGTAAAA\r\n')
 write('size.tsv', 'taxid\tlength\n272624\t3400000\n297246\t3500000\n')
 write('unclassified.tsv', 'readID\tseqID\ttaxID\tscore\t2ndBestScore\thitLength\tqueryLength\tnumMatches\n'
       'r\tunclassified\t0\t0\t0\t0\t100\t1\n')
+
+prot = [''.join(random.choice('ARNDCEQGHILKMFPSTWYV') for _ in range(random.randint(50, 600))) for i in range(300)]
+prot += [p[20:] for p in prot[:100]]
+write('prot.fa', ''.join('>p%d\n%s\n' % (i, p) for i, p in enumerate(prot)))
+write('prot.map', ''.join('p%d\t%s\n' % (i, ('272624', '297246')[i % 2]) for i in range(len(prot))))
