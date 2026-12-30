@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        branch: [pr/build-crashes, pr/speed, pr/barcode-memory, pr/input-checks, pr/suffix-sorting, pr/quant-inputs, pr/cleanup]
+        branch: [pr/bug-fixes, pr/speed, pr/barcode-memory, pr/cleanup]
         system: [{os: ubuntu-latest, cxx: g++}, {os: ubuntu-latest, cxx: clang++}, {os: macos-latest, cxx: clang++}]
     runs-on: ${{ matrix.system.os }}
     steps:
