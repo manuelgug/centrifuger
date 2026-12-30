@@ -29,6 +29,7 @@ t_checkpoint_resume() { build -r ref.fa $TAX $MAP -o cp --checkpoint --bmax 1000
   grep -q "Load processed data" cp.log && cmp idx.1.cfr first && cmp idx.1.cfr cp.1.cfr ; }
 t_checkpoint_of_other_input() { build -r ref.fa $TAX $MAP -o co --checkpoint --bmax 100000 && build -r two.fa $TAX $MAP -o co --checkpoint && build -r two.fa $TAX $MAP -o fresh && cmp co.1.cfr fresh.1.cfr ; }
 t_protein_threads_same_index() { build -r prot.fa $TAX --conversion-table prot.map --protein -o p1 && build -r prot.fa $TAX --conversion-table prot.map --protein -o p4 -t 4 --bmax 20000 && cmp p1.1.cfr p4.1.cfr ; }
+t_batch_search() { build -r prot.fa $TAX --conversion-table prot.map --protein -o bsp && ${CXX:-g++} -O2 -msse4.2 -w -o bs_test "$ROOT/tests/batch_search_test.cpp" -lpthread && ./bs_test idx 0 && ./bs_test bsp 1 ; }
 t_example_result() { classify -1 example_1.fq -2 example_2.fq > ex.tsv && cmp ex.tsv example_class.out ; }
 t_duplicate_uncategorized_names() { build -r dup.fa $TAX $MAP -o dup && [ "$("$BIN/centrifuger-inspect" -x dup --conversion-table | wc -l)" = 4 ] ; }
 t_ignore_taxid_not_in_tree() { build -r two.fa $TAX --conversion-table notax.map -o ign --ignore-uncategorized-genome && [ "$("$BIN/centrifuger-inspect" -x ign --summary | cut -f1)" = NC_002942.5 ] ; }

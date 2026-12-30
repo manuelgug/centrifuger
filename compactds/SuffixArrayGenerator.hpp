@@ -850,7 +850,7 @@ public:
 
   static struct _suffixElem *MallocElems(size_t size)
   {
-    struct _suffixElem *ret = (struct _suffixElem *)malloc(sizeof(struct _suffixElem) * MAX(size, (size_t)1)) ;
+    struct _suffixElem *ret = (struct _suffixElem *)Utils::MallocHuge(sizeof(struct _suffixElem) * MAX(size, (size_t)1)) ;
     if (ret == NULL)
     {
       Utils::PrintLog("ERROR: failed to allocate the memory for sorting %lu suffixes. Please try a smaller --bmax.", size) ;
@@ -884,7 +884,7 @@ public:
     if (_dcSize <= UINT32_MAX)
     {
       uint32_t *sa = (uint32_t *)malloc(sizeof(*sa) * _dcSize) ;
-      uint32_t *rank = (uint32_t *)malloc(sizeof(*rank) * _dcSize) ;
+      uint32_t *rank = (uint32_t *)Utils::MallocHuge(sizeof(*rank) * _dcSize) ;
       SortDifferenceCover(sa, rank, batchSize, threadCnt) ;
       GenerateCuts(sa, chunkSize) ;
       free(sa) ;
@@ -893,7 +893,7 @@ public:
     else
     {
       uint64_t *sa = (uint64_t *)malloc(sizeof(*sa) * _dcSize) ;
-      uint64_t *rank = (uint64_t *)malloc(sizeof(*rank) * _dcSize) ;
+      uint64_t *rank = (uint64_t *)Utils::MallocHuge(sizeof(*rank) * _dcSize) ;
       SortDifferenceCover(sa, rank, batchSize, threadCnt) ;
       GenerateCuts(sa, chunkSize) ;
       free(sa) ;

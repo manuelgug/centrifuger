@@ -1,3 +1,4 @@
+#include <atomic>
 #include <stdio.h>
 #include <time.h>
 #include <getopt.h>
@@ -85,7 +86,7 @@ struct _threadArg
 {
   struct _Read *readBatch, *readBatch2 ;
 
-  int threadCnt ;
+  std::atomic<int> *nextRead ; // the next read to classify in the batch, shared by the threads
   int batchSize ;
 
   ReadPairMerger *readPairMerger ;
@@ -94,8 +95,6 @@ struct _threadArg
   void *classifier ; // cast to runblock and runblockonetree depending on the protein
   struct _classifierResult *results ;
   bool dust ; // dustmasking the read or not
-
-  int tid ;
 } ;
 
 int GetReadBatch(ReadFiles &reads, struct _Read *readBatch, 
@@ -262,68 +261,55 @@ void *ClassifyReads_Thread(void *pArg)
   Dustmasker dustmasker ;
   std::vector<struct _dustmasker_perfect_interval> dustmaskerIntervals ;
   std::vector<struct _dustmasker_perfect_interval> dustmaskerWindowIntervals ; 
-  std::vector<char> maskedRead1, maskedRead2 ;
   if (!arg.protein && arg.dust)
     dustmasker.Init("ACGT") ;
 
-  for (i = 0 ; i < arg.batchSize ; ++i)
+  // Classify this number of reads together
+  const int groupSize = 32 ;
+  char *r1[groupSize], *r2[groupSize] ;
+  char *rm[groupSize], *qm[groupSize] ; // merged read pair
+  struct _classifierResult *results[groupSize] ;
+  std::vector<char> maskedRead1[groupSize], maskedRead2[groupSize] ;
+
+  int start ;
+  while ((start = arg.nextRead->fetch_add(groupSize)) < arg.batchSize)
   {
-    if (i % arg.threadCnt != arg.tid)
-      continue ;
-    
-    // Merge two read pairs
-    char *r1, *q1, *r2, *q2 ;
-    char *rm = NULL, *qm = NULL ;
-    
-    r1 = arg.readBatch[i].seq ;
-    q1 = arg.readBatch[i].qual ;
-
-    r2 = NULL ;
-    q2 = NULL ;
-    if (arg.readBatch2)
+    const int cnt = MIN(groupSize, arg.batchSize - start) ;
+    for (i = 0 ; i < cnt ; ++i)
     {
-      r2 = arg.readBatch2[i].seq ;
-      q2 = arg.readBatch2[i].qual ;
-    }
+      const struct _Read &read = arg.readBatch[start + i] ;
+      r1[i] = read.seq ;
+      r2[i] = arg.readBatch2 ? arg.readBatch2[start + i].seq : NULL ;
+      rm[i] = qm[i] = NULL ;
+      results[i] = arg.results + start + i ;
 
-    int mergeResult = 0 ;
-    if (arg.readPairMerger != NULL)
-      mergeResult = arg.readPairMerger->Merge(r1, q1, r2, q2, &rm, &qm) ;
-    char *queryMerged = rm ;
-
-    // Dustmasking the reads. The input reads are not changed, because they may be output later (--un, --cl).
-    if (!arg.protein && arg.dust)
-    {
-      if (mergeResult == 0)
+      // Merge two read pairs
+      if (arg.readPairMerger != NULL
+          && arg.readPairMerger->Merge(r1[i], read.qual, r2[i], arg.readBatch2 ? arg.readBatch2[start + i].qual : NULL, &rm[i], &qm[i]))
       {
-        r1 = MaskRead(r1, dustmasker, dustmaskerWindowIntervals, dustmaskerIntervals, maskedRead1) ;
-        if (r2)
-          r2 = MaskRead(r2, dustmasker, dustmaskerWindowIntervals, dustmaskerIntervals, maskedRead2) ;
+        r1[i] = rm[i] ;
+        r2[i] = NULL ;
       }
-      else
-        queryMerged = MaskRead(rm, dustmasker, dustmaskerWindowIntervals, dustmaskerIntervals, maskedRead1) ;
+
+      // Dustmasking the reads. The input reads are not changed, because they may be output later (--un, --cl).
+      if (!arg.protein && arg.dust)
+      {
+        r1[i] = MaskRead(r1[i], dustmasker, dustmaskerWindowIntervals, dustmaskerIntervals, maskedRead1[i]) ;
+        if (r2[i])
+          r2[i] = MaskRead(r2[i], dustmasker, dustmaskerWindowIntervals, dustmaskerIntervals, maskedRead2[i]) ;
+      }
     }
 
-    if (mergeResult == 0)
-    {
-      if (!arg.protein)
-        ((Classifier<Sequence_RunBlock> *)arg.classifier)->Query(r1, r2, arg.results[i]) ;
-      else
-        ((Classifier<Sequence_RunBlockOneTree> *)arg.classifier)->Query(r1, r2, arg.results[i]) ;
-    }
+    if (!arg.protein)
+      ((Classifier<Sequence_RunBlock> *)arg.classifier)->QueryBatch(r1, r2, results, cnt) ;
     else
-    {
-      if (!arg.protein)
-        ((Classifier<Sequence_RunBlock> *)arg.classifier)->Query(queryMerged, NULL, arg.results[i]) ;
-      else
-        ((Classifier<Sequence_RunBlockOneTree> *)arg.classifier)->Query(queryMerged, NULL, arg.results[i]) ;
-      
-      free(rm) ;
-      if (qm)
-        free(qm) ;
-    }
+      ((Classifier<Sequence_RunBlockOneTree> *)arg.classifier)->QueryBatch(r1, r2, results, cnt) ;
 
-    //arg.classifier->Query(arg.readBatch[i].seq, arg.readBatch2 ? arg.readBatch2[i].seq : NULL, arg.results[i]) ;
+    for (i = 0 ; i < cnt ; ++i)
+    {
+      free(rm[i]) ;
+      free(qm[i]) ;
+    }
   }
   pthread_exit(NULL) ;
 }
@@ -622,6 +608,7 @@ int CentrifugerClass_main(int argc, char *argv[])
   classificationThreadCnt = threadCnt - useInputThread - useOutputThread ;
 
   pthread_t *threads = (pthread_t *)malloc( sizeof( pthread_t ) * classificationThreadCnt ) ;
+  std::atomic<int> nextRead(0) ;
   struct _threadArg *args = (struct _threadArg *)malloc( sizeof( struct _threadArg ) * classificationThreadCnt ) ;
   pthread_attr_t attr ;
   pthread_attr_init( &attr ) ;
@@ -629,8 +616,7 @@ int CentrifugerClass_main(int argc, char *argv[])
   
   for (i = 0 ; i < classificationThreadCnt ; ++i)
   {
-    args[i].threadCnt = classificationThreadCnt ;
-    args[i].tid = i ;
+    args[i].nextRead = &nextRead ;
     args[i].protein = protein ;
     args[i].dust = dust ;
     args[i].classifier = &classifier ;
@@ -667,6 +653,7 @@ int CentrifugerClass_main(int argc, char *argv[])
       if ( batchSize == 0 )
         break ; 
 
+      nextRead = 0 ;
       for ( i = 0 ; i < classificationThreadCnt ; ++i )
       {
         args[i].batchSize = batchSize ;
@@ -770,6 +757,7 @@ int CentrifugerClass_main(int argc, char *argv[])
       pthread_create(&inputThread, &attr, LoadReads_Thread, (void *)&inputThreadArg) ;
 
       // Process the current batch
+      nextRead = 0 ;
       for ( i = 0 ; i < classificationThreadCnt ; ++i )
       {
         args[i].readBatch = readBatch[tag] ;
@@ -893,6 +881,7 @@ int CentrifugerClass_main(int argc, char *argv[])
       
       if (batchSize[tag] > 0)
       {
+        nextRead = 0 ;
         for ( i = 0 ; i < classificationThreadCnt ; ++i )
         {
           args[i].readBatch = readBatch[tag] ;
