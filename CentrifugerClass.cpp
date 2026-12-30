@@ -4,7 +4,6 @@
 
 #include "argvdefs.h"
 #include "ReadFiles.hpp"
-#include "compactds/Sequence_Hybrid.hpp"
 #include "compactds/FMBuilder.hpp"
 #include "compactds/FMIndex.hpp"
 #include "compactds/Alphabet.hpp"

@@ -227,19 +227,6 @@ public:
       _areSegmentsSorted[i] = AreSegmentsSorted(i) ;
   }
 
-  void AddSegment(int start, int end, int strand, int category)
-  {
-    struct _segInfo ns ;
-    ns.start = start ;
-    ns.end = end ;
-    ns.strand = strand ;
-    _segs[category].push_back(ns) ;
-    //std::sort(_segs[ category ].begin(), _segs[ category ].end()) ;
-    
-    if (_buffers.GetBufferCount() == 0)
-      AllocateBuffers(2) ;
-  }
-  
   // category == FORMAT_CATEGORY_COUNT would be total segment count
   int GetSegmentCount(int category)
   {

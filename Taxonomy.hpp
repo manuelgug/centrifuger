@@ -616,23 +616,6 @@ public:
     }
   }
 
-  // Also returns compact tax id
-  size_t GetTaxIdAtParentRank(uint64_t taxid, uint8_t at_rank) 
-  {
-    while (true) {
-      const TaxonomyNode& node = _taxonomyTree[taxid] ;
-
-      if (node.rank == at_rank) {
-        return taxid;
-      } else if (node.rank > at_rank || node.parentTid == taxid) {
-        return _nodeCnt ;
-      }
-
-      taxid = node.parentTid;
-    }
-    return _nodeCnt;
-  }
-
   size_t GetNodeCount()
   {
     return _nodeCnt ;
