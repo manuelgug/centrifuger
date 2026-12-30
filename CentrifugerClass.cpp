@@ -237,14 +237,32 @@ void *LoadReads_Thread(void *pArg)
   pthread_exit(NULL) ;
 }
 
+// Replace the low-complexity regions of a read with N.
+// @return: the read itself if there is no such region, otherwise the masked copy held by buffer
+char *MaskRead(char *r, Dustmasker &dustmasker, std::vector<struct _dustmasker_perfect_interval> &windowIntervals, 
+    std::vector<struct _dustmasker_perfect_interval> &intervals, std::vector<char> &buffer)
+{
+  size_t i ;
+  size_t len = strlen(r) ;
+  dustmasker.MaskWithBuffer(r, len, windowIntervals, intervals) ;
+  if (intervals.size() == 0)
+    return r ;
+
+  buffer.assign(r, r + len + 1) ;
+  for (i = 0 ; i < intervals.size() ; ++i)
+    memset(buffer.data() + intervals[i].start, 'N', intervals[i].end - intervals[i].start + 1) ;
+  return buffer.data() ;
+}
+
 void *ClassifyReads_Thread(void *pArg)
 {
-  int i, j ;
+  int i ;
   struct _threadArg &arg = *((struct _threadArg *)pArg);
 
   Dustmasker dustmasker ;
   std::vector<struct _dustmasker_perfect_interval> dustmaskerIntervals ;
   std::vector<struct _dustmasker_perfect_interval> dustmaskerWindowIntervals ; 
+  std::vector<char> maskedRead1, maskedRead2 ;
   if (!arg.protein && arg.dust)
     dustmasker.Init("ACGT") ;
 
@@ -255,7 +273,7 @@ void *ClassifyReads_Thread(void *pArg)
     
     // Merge two read pairs
     char *r1, *q1, *r2, *q2 ;
-    char *rm, *qm ;
+    char *rm = NULL, *qm = NULL ;
     
     r1 = arg.readBatch[i].seq ;
     q1 = arg.readBatch[i].qual ;
@@ -271,48 +289,19 @@ void *ClassifyReads_Thread(void *pArg)
     int mergeResult = 0 ;
     if (arg.readPairMerger != NULL)
       mergeResult = arg.readPairMerger->Merge(r1, q1, r2, q2, &rm, &qm) ;
+    char *queryMerged = rm ;
 
-    // Dustmasking the reads
+    // Dustmasking the reads. The input reads are not changed, because they may be output later (--un, --cl).
     if (!arg.protein && arg.dust)
     {
-      int maskRegionSize ;
       if (mergeResult == 0)
       {
-        dustmasker.MaskWithBuffer(r1, strlen(r1), dustmaskerWindowIntervals, dustmaskerIntervals) ;
-        maskRegionSize = dustmaskerIntervals.size() ;
-        for (j = 0 ; j < maskRegionSize ; ++j)
-        {
-          int start = dustmaskerIntervals[j].start ;
-          int end = dustmaskerIntervals[j].end ;
-          for (int k = start ; k <= end ; ++k)
-            r1[k] = 'N' ;
-        }
-
-        if (arg.readBatch2)
-        {
-          dustmasker.MaskWithBuffer(r2, strlen(r2), dustmaskerWindowIntervals, dustmaskerIntervals) ;
-          maskRegionSize = dustmaskerIntervals.size() ;
-          for (j = 0 ; j < maskRegionSize ; ++j)
-          {
-            int start = dustmaskerIntervals[j].start ;
-            int end = dustmaskerIntervals[j].end ;
-            for (int k = start ; k <= end ; ++k)
-              r2[k] = 'N' ;
-          }
-        }
+        r1 = MaskRead(r1, dustmasker, dustmaskerWindowIntervals, dustmaskerIntervals, maskedRead1) ;
+        if (r2)
+          r2 = MaskRead(r2, dustmasker, dustmaskerWindowIntervals, dustmaskerIntervals, maskedRead2) ;
       }
       else
-      {
-        dustmasker.MaskWithBuffer(rm, strlen(rm), dustmaskerWindowIntervals, dustmaskerIntervals) ;
-        maskRegionSize = dustmaskerIntervals.size() ;
-        for (j = 0 ; j < maskRegionSize ; ++j)
-        {
-          int start = dustmaskerIntervals[j].start ;
-          int end = dustmaskerIntervals[j].end ;
-          for (int k = start ; k <= end ; ++k)
-            rm[k] = 'N' ;
-        }
-      }
+        queryMerged = MaskRead(rm, dustmasker, dustmaskerWindowIntervals, dustmaskerIntervals, maskedRead1) ;
     }
 
     if (mergeResult == 0)
@@ -325,9 +314,9 @@ void *ClassifyReads_Thread(void *pArg)
     else
     {
       if (!arg.protein)
-        ((Classifier<Sequence_RunBlock> *)arg.classifier)->Query(rm, NULL, arg.results[i]) ;
+        ((Classifier<Sequence_RunBlock> *)arg.classifier)->Query(queryMerged, NULL, arg.results[i]) ;
       else
-        ((Classifier<Sequence_RunBlockOneTree> *)arg.classifier)->Query(rm, NULL, arg.results[i]) ;
+        ((Classifier<Sequence_RunBlockOneTree> *)arg.classifier)->Query(queryMerged, NULL, arg.results[i]) ;
       
       free(rm) ;
       if (qm)
@@ -562,17 +551,6 @@ int CentrifugerClass_main(int argc, char *argv[])
   if (!hasUmi && readFormatter.GetSegmentCount(FORMAT_UMI) > 0)
       hasUmi = true ;
 
-  if ( hasBarcode && hasBarcodeWhitelist )
-  {
-    if (barcodeFile.GetFileCount() > 0)
-      barcodeCorrector.CollectBackgroundDistribution(barcodeFile, readFormatter) ;
-    else
-    {
-      Utils::PrintLog("Barcode whitelist has to be used with --barcode option, so cases like piping input is not supported.") ;
-      return EXIT_FAILURE ;
-    }
-  }
-
   if (readFormatter.IsInComment(FORMAT_BARCODE))
   {
     if (barcodeFile.GetFileCount() > 0)
@@ -587,6 +565,17 @@ int CentrifugerClass_main(int argc, char *argv[])
       umiFile.SetNeedComment(true) ;
     else
       reads.SetNeedComment(true) ;
+  }
+
+  if ( hasBarcode && hasBarcodeWhitelist )
+  {
+    if (barcodeFile.GetFileCount() > 0)
+      barcodeCorrector.CollectBackgroundDistribution(barcodeFile, readFormatter) ;
+    else
+    {
+      Utils::PrintLog("Barcode whitelist has to be used with --barcode option, so cases like piping input is not supported.") ;
+      return EXIT_FAILURE ;
+    }
   }
 
   if (threadCnt > 1 && readFormatter.GetSegmentCount(FORMAT_CATEGORY_COUNT) > 0)
