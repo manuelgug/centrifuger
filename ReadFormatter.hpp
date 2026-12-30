@@ -102,6 +102,8 @@ private:
           break ;
         }
 
+        if (blen >= (int)sizeof(buffer) - 1)
+          return false ;
         buffer[blen] = s[i] ;
         ++blen ;
       }
@@ -126,6 +128,8 @@ private:
           ++j;
         }
       } else {
+        if (blen >= (int)sizeof(buffer) - 1)
+          return false ;
         buffer[blen] = s[i];
         ++blen;
       }
@@ -163,7 +167,7 @@ private:
   {
     int i ;
     for (i = 0 ; i < len ; ++i)
-      buffer[i] = _compChar[ (int)buffer[i] ] ;
+      buffer[i] = _compChar[ (unsigned char)buffer[i] ] ;
   }
 
 public:
@@ -233,6 +237,9 @@ public:
     ns.start = start ;
     ns.end = end ;
     ns.strand = strand ;
+    ns.inComment = false ;
+    ns.field = 0 ;
+    ns.fieldPrefix = NULL ;
     _segs[category].push_back(ns) ;
     //std::sort(_segs[ category ].begin(), _segs[ category ].end()) ;
     
@@ -378,7 +385,11 @@ public:
       }
       
       if (start < 0)
+      {
         start = lenk + start ;
+        if (start < 0) // The sequence is shorter than the segment
+          start = 0 ;
+      }
 
       if (end >= lenk)
         end = lenk - 1 ;
