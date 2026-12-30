@@ -1,0 +1,32 @@
+{
+ "key": "52808b3ab054",
+ "threads": 4,
+ "index": {
+  "exit": 0,
+  "wall": 217.59,
+  "cpu": 780.9,
+  "mb": 2135,
+  "pauses": 64,
+  "sha": [
+   "e4e9afa9bc8654149c9e0bb78dd82b7e50a915b379529c7121b889e82fab16d8",
+   "b76aea99f00f4b7fb0ce91d0f5142bd3fcac8bc11a6720385daca79ecafdad72",
+   "bb5d434744f788d5fdaecc65fb3090e5b2ff78b518a24bbf3552873fa9033701"
+  ]
+ },
+ "class": {
+  "sim default": {
+   "exit": 0,
+   "wall": 15.15,
+   "cpu": 58.48,
+   "mb": 234,
+   "sha": "0780cd5e83b0cec4cf450a3f6efdc2ca3d93bbe1e24684df73d4fd4db583985c",
+   "accuracy": {
+    "reads": 284939,
+    "species %": 99.902,
+    "genome %": 66.443,
+    "unclassified %": 0.018,
+    "random reads classified %": 0.033
+   }
+  }
+ }
+}

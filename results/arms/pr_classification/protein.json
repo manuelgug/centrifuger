@@ -1,0 +1,48 @@
+{
+ "key": "7b60b306be4e",
+ "threads": 4,
+ "index": {
+  "exit": 0,
+  "wall": 9.65,
+  "cpu": 23.13,
+  "mb": 926,
+  "pauses": 4,
+  "sha": [
+   "b4b075178a9848144910fb66ce8093965d7a350d0b60773cc37614139032d26d",
+   "503c327396cb3933d6acd6cc5d94fe8a76727b60dfd41d63cf5ccd37e05817ab",
+   "9ea23f49d4af0890c27dbd2c01495e29565e2df6c87e1ef7821299f01de816d8"
+  ]
+ },
+ "class": {
+  "sim default": {
+   "exit": 0,
+   "wall": 2.43,
+   "cpu": 9.19,
+   "mb": 102,
+   "pauses": 1,
+   "sha": "2f5ca605d47e13a9f9aba2d4e5f6df5c4e08f9a1ebb17ddd147f0e7e1e8f4227",
+   "accuracy": {
+    "reads": 190085,
+    "species %": 70.497,
+    "genome %": 37.461,
+    "unclassified %": 27.935,
+    "random reads classified %": 0.0
+   }
+  },
+  "sim k5": {
+   "exit": 0,
+   "wall": 2.48,
+   "cpu": 9.25,
+   "mb": 102,
+   "pauses": 1,
+   "sha": "d635367730e5d31b041a298318be304bd3b6202db806f40d888c33b5e5ad2533",
+   "accuracy": {
+    "reads": 190085,
+    "species %": 70.497,
+    "genome %": 37.46,
+    "unclassified %": 27.935,
+    "random reads classified %": 0.0
+   }
+  }
+ }
+}

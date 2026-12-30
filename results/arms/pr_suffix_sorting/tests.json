@@ -1,0 +1,21 @@
+{
+ "8417d6578ac1": [
+  "duplicate_uncategorized_names",
+  "ignore_taxid_not_in_tree",
+  "long_lines_in_name_table",
+  "long_reads_are_written",
+  "merge_single_end",
+  "missing_index",
+  "missing_read_file",
+  "no_classification_file",
+  "no_reference_file",
+  "output_checked_first",
+  "segment_longer_than_read",
+  "size_table_header",
+  "tree_without_last_bar",
+  "truncated_fastq",
+  "truncated_gzip",
+  "truncated_index",
+  "whitelist_long_barcode_read"
+ ]
+}

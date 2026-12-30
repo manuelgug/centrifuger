@@ -1,0 +1,28 @@
+{
+ "key": "03a67b9e616b",
+ "threads": 4,
+ "index": {
+  "exit": 0,
+  "wall": 31.43,
+  "cpu": 107.15,
+  "mb": 1292,
+  "sha": [
+   "479d33d621b236e530a559e3e0e47a89f25566febf70636fc07f8a06ff0e8a35",
+   "72580b8dc42e1dcc544b1ed6800ee6c62a36bf3b90818280667fc68131c4ea5e",
+   "6c446b035d6f263b7d54ff3ddbe57585b5848fbf26b3fc8850b702d22c6145e8"
+  ]
+ },
+ "class": {
+  "real default": {
+   "exit": 0,
+   "wall": 9.09,
+   "cpu": 33.9,
+   "mb": 129,
+   "sha": "cbd78077d410ae3356d0b6204607861dac6c0be8bcd866b74be86d24107e7cd9",
+   "accuracy": {
+    "reads": 500000,
+    "unclassified %": 0.121
+   }
+  }
+ }
+}

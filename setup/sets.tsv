@@ -1,0 +1,5 @@
+set	index	build	reads	tier	content
+genomes	genomes		sim,long	quick	25 genomes (15 complete genomes of NCBI, 10 of ZymoBIOMICS, with drafts of two yeasts)
+protein	protein	--protein	sim	quick	open reading frames of the prokaryotes in genomes, translated search
+strains	strains		sim	full	genomes and copies with 0.1-10% substitutions, 600 Mbp
+real	genomes		real	full	the first 500,000 read pairs of ERR2984773 (ZymoBIOMICS mock, MiSeq) on the index of genomes

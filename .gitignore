@@ -1,0 +1,13 @@
+# only code, tables and reports are versioned. The data is made by scripts/get_data.sh
+/*
+!/.gitignore
+!/README.md
+!/FINDINGS.md
+!/scripts/
+!/setup/
+!/bin/
+/bin/*
+!/bin/ARMS.tsv
+!/results/
+__pycache__/
+*.part
