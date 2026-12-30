@@ -3,10 +3,8 @@ master	5c488f3	upstream v1.2.2-r390, the baseline
 pr118	b443129	upstream pull request #118 (rank9, difference cover)
 pr_cleanup	1e30bf23ef	Remove unused functions, declarations and includes
 classification	76fd787d91	Fix resuming from checkpoints, limit the positions of a group of reads, and set the C++ standard
-pr_build_crashes	20ce2842cd	Fix crashes and endless loops when building an index
-pr_input_checks	1a92843749	Stop on missing or damaged input, and output reads as they were given
 pr_classification	a02e868396	Search the reads of a group together to hide the memory latency
 pr_bwt_threads	3633ac4b59	Compress the BWT with several threads and without copies of it
-pr_suffix_sorting	3bbab828c6	Use half of the memory for the batch of suffixes by default
-pr_barcode_memory	bece3d6d0d	Fix memory errors with barcodes
-pr_quant_inputs	7da62f2194	Fix centrifuger-quant with a header in the size table or without -c
+pr_speed	b11eb251d8	Keep the original reads for --un and --cl
+pr_bug_fixes	a7666ac59a	Fix centrifuger-quant with a header in the size table or without -c
+pr_barcode_memory	87e7c5f246	Fix memory errors with barcodes

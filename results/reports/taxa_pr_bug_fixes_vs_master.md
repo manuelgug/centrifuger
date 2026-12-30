@@ -1,4 +1,4 @@
-# Taxonomic results of pr_quant_inputs against master
+# Taxonomic results of pr_bug_fixes against master
 
 | Set | Reads, options | Reads | Same taxa and sequences | Same scores too | Right species before → after | Taxa in the profile | Largest difference in abundance | Difference of the species profile to the simulated one, before → after |
 |---|---|---|---|---|---|---|---|---|

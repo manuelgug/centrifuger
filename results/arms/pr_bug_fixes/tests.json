@@ -3,9 +3,8 @@
   "barcode_frequency_in_header",
   "checkpoint_of_other_input",
   "checkpoint_truncated",
-  "no_classification_file",
+  "long_reads_are_written",
   "segment_longer_than_read",
-  "size_table_header",
   "whitelist_long_barcode_read"
  ]
 }
