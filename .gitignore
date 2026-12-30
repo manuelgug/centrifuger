@@ -1,0 +1,6 @@
+*.o
+/centrifuger
+/centrifuger-build
+/centrifuger-inspect
+/centrifuger-quant
+__pycache__/

@@ -23,6 +23,9 @@ jobs:
     - name: test-centrifuger
       run:
         ./centrifuger
+    - name: regression-tests
+      run:
+        tests/run_tests.sh
 
   macos:
     runs-on: macos-latest
