@@ -1,5 +1,6 @@
 // Compare the BWT and the prefix ranges from FMBuilder with a brute-force suffix array on random small texts.
 // The texts are repetitive, and the parameters are small, so all the code for ties, chunks and the end of the text is used.
+// Compile: g++ -std=c++11 -O3 -msse4.2 -o suffix_array_test suffix_array_test.cpp -lpthread
 // Usage: suffix_array_test [number of cases] [seed]
 #include <stdio.h>
 

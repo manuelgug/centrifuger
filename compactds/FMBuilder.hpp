@@ -314,6 +314,8 @@ private:
 
   static void SaveInitCheckpoint(const struct _FMBuilderParam &param, uint64_t tag, SuffixArrayGenerator &saGenerator)
   {
+    // The finished chunks of an earlier run could have other boundaries
+    remove((param.checkpointFilePrefix + ".3").c_str()) ;
     FILE *fp = OpenCheckpoint(param, ".2", "w") ;
     if (fp == NULL)
       return ;
@@ -492,7 +494,7 @@ public:
       param.saBlockSize = minBlockSize ;
       param.saDcv = 16384 ;
       Utils::PrintLog("WARNING: the memory limit is too small. It needs at least %lu MB.", 
-((EstimateFixedSpace(n, alphabetBits, param.saDcv, param) + minBlockSize * param.threadCnt * sizeof(struct _suffixElem)) / 19 * 20 + 16000000) / 1000000 + 1) ;
+((EstimateFixedSpace(n, alphabetBits, param.saDcv, param) + minBlockSize * param.threadCnt * sizeof(struct _suffixElem)) / 19 * 20 + 16000000) / 1000000 + 2) ;
     }
     if (param.printLog)
       Utils::PrintLog("Estimated block size: %lu; dcv:%d", param.saBlockSize, param.saDcv) ;
