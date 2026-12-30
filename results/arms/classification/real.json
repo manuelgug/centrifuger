@@ -3,10 +3,10 @@
  "threads": 4,
  "index": {
   "exit": 0,
-  "wall": 5.56,
-  "cpu": 20.98,
+  "wall": 5.48,
+  "cpu": 20.68,
   "mb": 273,
-  "pauses": 4,
+  "pauses": 3,
   "sha": [
    "479d33d621b236e530a559e3e0e47a89f25566febf70636fc07f8a06ff0e8a35",
    "72580b8dc42e1dcc544b1ed6800ee6c62a36bf3b90818280667fc68131c4ea5e",
@@ -16,9 +16,9 @@
  "class": {
   "real default": {
    "exit": 0,
-   "wall": 4.33,
-   "cpu": 15.91,
-   "mb": 78,
+   "wall": 4.34,
+   "cpu": 15.9,
+   "mb": 129,
    "pauses": 3,
    "sha": "cbd78077d410ae3356d0b6204607861dac6c0be8bcd866b74be86d24107e7cd9",
    "accuracy": {

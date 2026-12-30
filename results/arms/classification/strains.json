@@ -3,10 +3,10 @@
  "threads": 4,
  "index": {
   "exit": 0,
-  "wall": 39.27,
-  "cpu": 140.51,
-  "mb": 1023,
-  "pauses": 17,
+  "wall": 39.34,
+  "cpu": 141.82,
+  "mb": 1024,
+  "pauses": 15,
   "sha": [
    "e4e9afa9bc8654149c9e0bb78dd82b7e50a915b379529c7121b889e82fab16d8",
    "b76aea99f00f4b7fb0ce91d0f5142bd3fcac8bc11a6720385daca79ecafdad72",
@@ -16,8 +16,8 @@
  "class": {
   "sim default": {
    "exit": 0,
-   "wall": 6.87,
-   "cpu": 26.34,
+   "wall": 6.95,
+   "cpu": 26.61,
    "mb": 235,
    "pauses": 2,
    "sha": "0780cd5e83b0cec4cf450a3f6efdc2ca3d93bbe1e24684df73d4fd4db583985c",

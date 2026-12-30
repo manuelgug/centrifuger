@@ -1,5 +1,6 @@
 {
- "8417d6578ac1": [
+ "8d968de19080": [
+  "barcode_frequency_in_header",
   "duplicate_uncategorized_names",
   "ignore_taxid_not_in_tree",
   "long_lines_in_name_table",

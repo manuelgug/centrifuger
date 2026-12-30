@@ -38,7 +38,7 @@ Step by step, each version includes the one before:
 - Before, about 80% of the time was spent in the memory reads of the rank queries. Searching 32 reads together hides most of that latency.
 - With a very small index that fits in the cache the gain is smaller.
 
-The speed of `pr_bwt_threads`, `pr_suffix_sorting` and `classification` was measured one commit before the ones in `bin/ARMS.tsv`. The only change since then is for run blocks longer than the whole BWT (tiny databases with a large `--rbbwt-b`).
+These times are from slightly earlier commits than the ones in `bin/ARMS.tsv`. The later changes are corrections of special cases (checkpoints, `-k 0`, run blocks longer than the BWT) and `-std=c++11` in the Makefile. The times of the set `genomes` with 4 threads were measured again with the final commits, and are the same within 3% (`results/speed/recheck.tsv`).
 
 ## Compressed reads
 500,000 real read pairs in `.gz` files, before and after all the changes:
@@ -57,7 +57,7 @@ Every read has the same taxa, sequences and scores as with the baseline in all t
 - One thread for each input file (read 1, read 2, barcodes, UMIs): correct, but without a clear gain. With compressed real reads and all the other changes, it was about 10% faster with 16 threads and 17% slower with 8 (medians of 3 runs, with differences of 5-7% between equal programs). It could be useful with many more threads, which I could not test.
 
 ## Bugs
-18 regression tests that fail with upstream master pass: `checkpoint_of_other_input`, `duplicate_uncategorized_names`, `ignore_taxid_not_in_tree`, `long_lines_in_name_table`, `long_reads_are_written`, `merge_single_end`, `missing_index`, `missing_read_file`, `no_classification_file`, `no_reference_file`, `output_checked_first`, `segment_longer_than_read`, `size_table_header`, `tree_without_last_bar`, `truncated_fastq`, `truncated_gzip`, `truncated_index`, `whitelist_long_barcode_read`. No test that passed before fails. What they are is described in the branches `pr/build-crashes`, `pr/input-checks`, `pr/barcode-memory` and `pr/quant-inputs`.
+20 regression tests that fail with upstream master pass (they are in `tests/run_tests.sh` of my branch [`perf/classification`](https://github.com/manuelgug/centrifuger/tree/perf/classification/tests), which has all the changes together): `barcode_frequency_in_header`, `checkpoint_of_other_input`, `checkpoint_truncated`, `duplicate_uncategorized_names`, `ignore_taxid_not_in_tree`, `long_lines_in_name_table`, `long_reads_are_written`, `merge_single_end`, `missing_index`, `missing_read_file`, `no_classification_file`, `no_reference_file`, `output_checked_first`, `segment_longer_than_read`, `size_table_header`, `tree_without_last_bar`, `truncated_fastq`, `truncated_gzip`, `truncated_index`, `whitelist_long_barcode_read`. No test that passed before fails. What they are is described in the branches `pr/build-crashes`, `pr/input-checks`, `pr/barcode-memory` and `pr/quant-inputs`.
 
 ## Upstream pull request #118
 Same output. Construction: 30.2 s instead of 30.6 s (`genomes`), 9.7 s instead of 9.8 s (`protein`). Classification: 4.3 s instead of 4.3 s (`genomes`), 4.9 s instead of 5.0 s (`protein`), 14.6 s instead of 14.8 s (`strains`).

@@ -1,6 +1,8 @@
 {
- "8417d6578ac1": [
+ "8d968de19080": [
+  "barcode_frequency_in_header",
   "checkpoint_of_other_input",
+  "checkpoint_truncated",
   "long_reads_are_written",
   "merge_single_end",
   "missing_index",

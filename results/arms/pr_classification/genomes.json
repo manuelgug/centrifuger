@@ -3,10 +3,10 @@
  "threads": 4,
  "index": {
   "exit": 0,
-  "wall": 31.49,
-  "cpu": 107.3,
-  "mb": 1312,
-  "pauses": 12,
+  "wall": 31.26,
+  "cpu": 107.08,
+  "mb": 1305,
+  "pauses": 11,
   "sha": [
    "479d33d621b236e530a559e3e0e47a89f25566febf70636fc07f8a06ff0e8a35",
    "72580b8dc42e1dcc544b1ed6800ee6c62a36bf3b90818280667fc68131c4ea5e",
@@ -16,8 +16,8 @@
  "class": {
   "sim default": {
    "exit": 0,
-   "wall": 1.94,
-   "cpu": 7.16,
+   "wall": 1.92,
+   "cpu": 7.08,
    "mb": 78,
    "sha": "09db9db037f30796f0b923a023e7838053b3b712bdc51bec5bf28d6d298099a8",
    "accuracy": {
@@ -30,8 +30,8 @@
   },
   "sim k5": {
    "exit": 0,
-   "wall": 1.97,
-   "cpu": 7.21,
+   "wall": 1.92,
+   "cpu": 6.96,
    "mb": 97,
    "sha": "ffa10ccec9b8897d93df72a6a8997018d66533d058462b816c74ecdaf3c97a1b",
    "accuracy": {
@@ -44,8 +44,8 @@
   },
   "sim nodust": {
    "exit": 0,
-   "wall": 1.68,
-   "cpu": 6.16,
+   "wall": 1.66,
+   "cpu": 6.08,
    "mb": 102,
    "pauses": 1,
    "sha": "4734696a6b6c94c92044f4091b9178a7bb315eddf85ca703a727aed03611350c",
@@ -59,9 +59,10 @@
   },
   "sim merge": {
    "exit": 0,
-   "wall": 2.45,
-   "cpu": 9.2,
+   "wall": 2.47,
+   "cpu": 9.26,
    "mb": 102,
+   "pauses": 1,
    "sha": "bc9d503163c5f31b4544d7dd0fa87c1daf8a8a26b748f51f7ab2c7e26efcf3d3",
    "accuracy": {
     "reads": 190085,
@@ -73,8 +74,8 @@
   },
   "long default": {
    "exit": 0,
-   "wall": 0.56,
-   "cpu": 2.13,
+   "wall": 0.57,
+   "cpu": 2.14,
    "mb": 113,
    "sha": "3f78d19cbb02f7bf9859226b44bd4a65f85cfcc79f3348afa2c0a3be9bcbb52e",
    "accuracy": {
@@ -87,8 +88,8 @@
   },
   "long k5": {
    "exit": 0,
-   "wall": 0.56,
-   "cpu": 2.12,
+   "wall": 0.57,
+   "cpu": 2.16,
    "mb": 112,
    "sha": "508ee73910129ea0a3bccde0d0d198b93f27fb7838ef3dd6a01d8d13d77fd0ee",
    "accuracy": {
@@ -101,8 +102,8 @@
   },
   "long nodust": {
    "exit": 0,
-   "wall": 0.5,
-   "cpu": 1.88,
+   "wall": 0.51,
+   "cpu": 1.91,
    "mb": 112,
    "sha": "326277101607c8b2d5d27ff055a2502b2aaf004f9c9d8e4d6b4605e84c4b78f3",
    "accuracy": {

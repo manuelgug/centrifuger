@@ -1,6 +1,7 @@
 {
- "8417d6578ac1": [
+ "8d968de19080": [
   "checkpoint_of_other_input",
+  "checkpoint_truncated",
   "duplicate_uncategorized_names",
   "ignore_taxid_not_in_tree",
   "long_lines_in_name_table",

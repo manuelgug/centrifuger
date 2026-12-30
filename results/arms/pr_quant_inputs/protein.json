@@ -3,8 +3,8 @@
  "threads": 4,
  "index": {
   "exit": 0,
-  "wall": 9.53,
-  "cpu": 22.81,
+  "wall": 9.6,
+  "cpu": 23.04,
   "mb": 926,
   "pauses": 4,
   "sha": [
@@ -16,8 +16,8 @@
  "class": {
   "sim default": {
    "exit": 0,
-   "wall": 4.98,
-   "cpu": 19.09,
+   "wall": 4.9,
+   "cpu": 18.92,
    "mb": 102,
    "sha": "2f5ca605d47e13a9f9aba2d4e5f6df5c4e08f9a1ebb17ddd147f0e7e1e8f4227",
    "accuracy": {
@@ -30,8 +30,8 @@
   },
   "sim k5": {
    "exit": 0,
-   "wall": 5.18,
-   "cpu": 19.77,
+   "wall": 4.97,
+   "cpu": 18.98,
    "mb": 102,
    "sha": "d635367730e5d31b041a298318be304bd3b6202db806f40d888c33b5e5ad2533",
    "accuracy": {

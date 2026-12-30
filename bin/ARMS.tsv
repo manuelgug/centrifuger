@@ -1,12 +1,12 @@
 arm	commit	description
 master	5c488f3	upstream v1.2.2-r390, the baseline
 pr118	b443129	upstream pull request #118 (rank9, difference cover)
-pr_classification	107c53d3b1	Search the reads of a group together to hide the memory latency
-pr_build_crashes	1e781a8a44	Fix crashes and endless loops when building an index
-pr_input_checks	e5164cc219	Stop on missing or damaged input, and output reads as they were given
-pr_barcode_memory	b59f6688ad	Fix memory errors with barcodes
 pr_cleanup	1e30bf23ef	Remove unused functions, declarations and includes
-classification	1c2bf58cc2	Write the same index as before when the run block is longer than the BWT
-pr_bwt_threads	8f85a634d4	Compress the BWT with several threads and without copies of it
-pr_suffix_sorting	ba115ad751	Use half of the memory for the batch of suffixes by default
-pr_quant_inputs	b3c6e0b927	Fix centrifuger-quant with a header in the size table or without -c
+classification	76fd787d91	Fix resuming from checkpoints, limit the positions of a group of reads, and set the C++ standard
+pr_build_crashes	20ce2842cd	Fix crashes and endless loops when building an index
+pr_input_checks	1a92843749	Stop on missing or damaged input, and output reads as they were given
+pr_classification	a02e868396	Search the reads of a group together to hide the memory latency
+pr_bwt_threads	3633ac4b59	Compress the BWT with several threads and without copies of it
+pr_suffix_sorting	3bbab828c6	Use half of the memory for the batch of suffixes by default
+pr_barcode_memory	bece3d6d0d	Fix memory errors with barcodes
+pr_quant_inputs	7da62f2194	Fix centrifuger-quant with a header in the size table or without -c

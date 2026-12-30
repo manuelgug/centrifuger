@@ -3,10 +3,10 @@
  "threads": 4,
  "index": {
   "exit": 0,
-  "wall": 5.56,
-  "cpu": 20.98,
+  "wall": 5.48,
+  "cpu": 20.68,
   "mb": 273,
-  "pauses": 4,
+  "pauses": 3,
   "sha": [
    "479d33d621b236e530a559e3e0e47a89f25566febf70636fc07f8a06ff0e8a35",
    "72580b8dc42e1dcc544b1ed6800ee6c62a36bf3b90818280667fc68131c4ea5e",
@@ -16,10 +16,9 @@
  "class": {
   "sim default": {
    "exit": 0,
-   "wall": 1.81,
-   "cpu": 6.69,
+   "wall": 1.85,
+   "cpu": 6.77,
    "mb": 78,
-   "pauses": 1,
    "sha": "09db9db037f30796f0b923a023e7838053b3b712bdc51bec5bf28d6d298099a8",
    "accuracy": {
     "reads": 190085,
@@ -32,7 +31,7 @@
   "sim k5": {
    "exit": 0,
    "wall": 1.88,
-   "cpu": 6.86,
+   "cpu": 6.84,
    "mb": 97,
    "pauses": 1,
    "sha": "ffa10ccec9b8897d93df72a6a8997018d66533d058462b816c74ecdaf3c97a1b",
@@ -46,10 +45,9 @@
   },
   "sim nodust": {
    "exit": 0,
-   "wall": 1.66,
-   "cpu": 6.07,
+   "wall": 1.65,
+   "cpu": 6.04,
    "mb": 102,
-   "pauses": 1,
    "sha": "4734696a6b6c94c92044f4091b9178a7bb315eddf85ca703a727aed03611350c",
    "accuracy": {
     "reads": 190085,
@@ -61,10 +59,10 @@
   },
   "sim merge": {
    "exit": 0,
-   "wall": 3.08,
-   "cpu": 9.69,
+   "wall": 2.48,
+   "cpu": 9.32,
    "mb": 102,
-   "pauses": 2,
+   "pauses": 1,
    "sha": "bc9d503163c5f31b4544d7dd0fa87c1daf8a8a26b748f51f7ab2c7e26efcf3d3",
    "accuracy": {
     "reads": 190085,
@@ -76,9 +74,9 @@
   },
   "long default": {
    "exit": 0,
-   "wall": 0.58,
-   "cpu": 2.17,
-   "mb": 114,
+   "wall": 0.56,
+   "cpu": 2.11,
+   "mb": 113,
    "sha": "3f78d19cbb02f7bf9859226b44bd4a65f85cfcc79f3348afa2c0a3be9bcbb52e",
    "accuracy": {
     "reads": 2862,
@@ -90,8 +88,8 @@
   },
   "long k5": {
    "exit": 0,
-   "wall": 0.59,
-   "cpu": 2.21,
+   "wall": 0.56,
+   "cpu": 2.12,
    "mb": 114,
    "sha": "508ee73910129ea0a3bccde0d0d198b93f27fb7838ef3dd6a01d8d13d77fd0ee",
    "accuracy": {
@@ -104,9 +102,9 @@
   },
   "long nodust": {
    "exit": 0,
-   "wall": 0.52,
-   "cpu": 1.96,
-   "mb": 113,
+   "wall": 0.51,
+   "cpu": 1.91,
+   "mb": 112,
    "sha": "326277101607c8b2d5d27ff055a2502b2aaf004f9c9d8e4d6b4605e84c4b78f3",
    "accuracy": {
     "reads": 2862,
