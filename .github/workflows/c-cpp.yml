@@ -1,39 +1,25 @@
-name: CI
-
+name: CI check of all branches
 on:
   push:
-    branches: [ master ]
-  pull_request:
-    branches: [ master ]
-
-env:
-  DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
-
+    branches: [ ci-check ]
 jobs:
-  ubuntu:
-    runs-on: ubuntu-latest
+  build:
     strategy:
+      fail-fast: false
       matrix:
-        compiler: [g++, clang++]
+        branch: [pr/build-crashes, pr/input-checks, pr/classification, pr/bwt-threads, pr/suffix-sorting, pr/barcode-memory, pr/quant-inputs, pr/cleanup, perf/classification]
+        system: [{os: ubuntu-latest, cxx: g++}, {os: ubuntu-latest, cxx: clang++}, {os: macos-latest, cxx: clang++}]
+    runs-on: ${{ matrix.system.os }}
     steps:
     - uses: actions/checkout@v4
-    - name: build-centrifuger
-      run:
-        make CXX=${{ matrix.compiler }}
-    - name: test-centrifuger
-      run:
-        ./centrifuger
-
-  macos:
-    runs-on: macos-latest
-    strategy:
-      matrix:
-        compiler: [clang++]
-    steps:
-    - uses: actions/checkout@v4
-    - name: build-centrifuger
-      run:
-        make CXX=${{ matrix.compiler }} 
-    - name: test-centrifuger
-      run:
-        ./centrifuger
+      with: { ref: "${{ matrix.branch }}" }
+    - run: make CXX=${{ matrix.system.cxx }}
+    - run: ./centrifuger
+    - name: example
+      run: |
+        x=example; ./centrifuger-build -r $x/ref.fa --taxonomy-tree $x/nodes.dmp --name-table $x/names.dmp --conversion-table $x/ref_seqid.map -o idx -t 3
+        ./centrifuger -x idx -1 $x/example_1.fq -2 $x/example_2.fq -t 3 > out.tsv && cmp out.tsv $x/example_class.out
+    - name: unit tests
+      run: |
+        if [ -f tests/suffix_array_test.cpp ]; then ${{ matrix.system.cxx }} -std=c++11 -O2 -msse4.2 -w -o sat tests/suffix_array_test.cpp -lpthread && ./sat 1000 | tail -1; fi
+        if [ -f tests/batch_search_test.cpp ]; then ${{ matrix.system.cxx }} -std=c++11 -O2 -msse4.2 -w -o bst tests/batch_search_test.cpp -lpthread && ./bst idx 0 | tail -1; fi
